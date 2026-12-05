@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@americanumberoneaokgoodtimes/p-plugin",
+  "version": "1.1.0",
+  "description": "Simple prompt saver, agent harness CLI instruction template manager, plugin for Antigravity, Claude Code, and OpenCode (Usage: /p <name> sends your saved instruction, /p e <name> {instruction_text} saves your prompt, /p d <name> deletes it. Example: /p e fix \"fix any buggy\" [ENTER->] /p fix [ENTER->] Reticulating Tokenizer...Got them buggies!).",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "p": "scripts/p.mjs"
+  },
+  "main": "./opencode/plugin.js",
+  "types": "./opencode/plugin.d.ts",
+  "files": [
+    "opencode",
+    "scripts",
+    "skills",
+    "assets",
+    "hooks",
+    "hooks.json",
+    "mcp_config.json",
+    ".mcp.json",
+    ".antigravity-plugin",
+    ".claude-plugin",
+    "plugin.json",
+    "install.mjs",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./opencode/plugin.d.ts",
+      "import": "./opencode/plugin.js",
+      "default": "./opencode/plugin.js"
+    },
+    "./opencode": {
+      "types": "./opencode/plugin.d.ts",
+      "import": "./opencode/plugin.js",
+      "default": "./opencode/plugin.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/americanumberoneaokgoodtimes/prompt-manager-plugin.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test scripts/prompt-manager.test.mjs",
+    "install-plugin": "node install.mjs"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.4.1"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-p-plugin",
+    "opencode-v2",
+    "antigravity",
+    "agy-p-plugin",
+    "claude-code",
+    "claude-p-plugin",
+    "plugin",
+    "prompts",
+    "prompt-manager",
+    "prompt-template",
+    "slash-command",
+    "mcp",
+    "mcp-server",
+    "hook"
+  ]
+}
